@@ -353,7 +353,27 @@ function M.context(win)
         end
     end
 
-    return { rows = M.trim(rows, config.max_lines or 0), scopes = scopes, engine = engine, top = top }
+    rows = M.trim(rows, config.max_lines or 0)
+
+    -- A cap (max_lines) can cut a header that is longer than it: the rows kept are the LAST ones, and the lines of the opener that
+    -- came after them are then still on screen under the header — shown twice. A pinned row counts only while it sits above the first
+    -- line the (shorter, now) header leaves visible; dropping one makes the header shorter and uncovers one more line, so repeat
+    -- until it holds.
+    while #rows > 0 do
+        local at = top + #rows + sep_rows
+        local kept = {}
+        for _, r in ipairs(rows) do
+            if r.row < at then
+                kept[#kept + 1] = r
+            end
+        end
+        if #kept == #rows then
+            break
+        end
+        rows = kept
+    end
+
+    return { rows = rows, scopes = scopes, engine = engine, top = top }
 end
 
 --- The worst diagnostic severity INSIDE a scope's range ("error" > "warn"), or nil.
