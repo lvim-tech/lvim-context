@@ -155,8 +155,7 @@ local function ts_scopes(buf, row, col)
         lang = ltree:lang()
     end
     if not lang then
-        local ok_ts, lts = pcall(require, "lvim-ts")
-        lang = (ok_ts and lts.lang_for_buf(buf)) or vim.bo[buf].filetype
+        lang = require("lvim-ts").lang_for_buf(buf) or vim.bo[buf].filetype
     end
 
     local ok_node, node = pcall(ts.get_node, { bufnr = buf, pos = { row, col } })

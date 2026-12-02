@@ -317,16 +317,14 @@ local function open(win)
 
     -- The header is a navigation surface: a click jumps to the line it shows. It goes through the
     -- ecosystem's mouse layer (lvim-utils.mouse), never a private global mouse map.
-    local ok_mouse, mouse = pcall(require, "lvim-utils.mouse")
-    if ok_mouse then
-        mouse.lock(buf)
-        mouse.register_click(buf, function(line)
-            local nav = require("lvim-context.nav")
-            mouse.defer_activation(function()
-                nav.jump_row(win, line)
-            end)
+    local mouse = require("lvim-utils.mouse")
+    mouse.lock(buf)
+    mouse.register_click(buf, function(line)
+        local nav = require("lvim-context.nav")
+        mouse.defer_activation(function()
+            nav.jump_row(win, line)
         end)
-    end
+    end)
 
     local key = config.keys.jump
     if key and key ~= "" then
