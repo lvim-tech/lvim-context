@@ -29,6 +29,11 @@ cursor moves, and torn down with its parent. Everything is keyed by WINDOW,
 never by buffer: two splits showing the same file at different scroll
 positions each get their own header.
 
+Requires Neovim >= 0.12, lvim-ts (which needs lvim-pkg), lvim-ui and
+lvim-utils.
+lvim-pack installs and loads the required plugins by itself (from pack.lua);
+other plugin managers do not, so list them yourself.
+
 The pinned lines carry the SOURCE buffer's own colours: both highlight layers
 are mirrored onto them — the treesitter captures (same trees, injections
 included) and every extmark highlight namespace over the line (LSP semantic

@@ -22,7 +22,7 @@ The sticky context header — while you scroll deep inside a function nested in 
 
 ## Installation
 
-Requires Neovim >= 0.12 and [lvim-utils](https://github.com/lvim-tech/lvim-utils) (palette-bound highlights, the shared config merge, the mouse layer). [lvim-ui](https://github.com/lvim-tech/lvim-ui) provides the scope picker of `:LvimContext jump`; [lvim-ts](https://github.com/lvim-tech/lvim-ts) is the parser registry the treesitter engine resolves through — without a parser the engine falls back to indentation.
+Requires Neovim >= 0.12 and [lvim-utils](https://github.com/lvim-tech/lvim-utils) (palette-bound highlights, the shared config merge, the mouse layer). [lvim-ui](https://github.com/lvim-tech/lvim-ui) (the scope picker of `:LvimContext jump`) and [lvim-ts](https://github.com/lvim-tech/lvim-ts) (the parser registry the treesitter engine resolves through) are required too; lvim-ts itself needs [lvim-pkg](https://github.com/lvim-tech/lvim-pkg). In a buffer without a parser the context is derived from indentation.
 
 ### lvim-installer (recommended)
 
@@ -36,10 +36,15 @@ lvim-installer installs plugins through Neovim's built-in `vim.pack`, so no exte
 
 ### Native (vim.pack)
 
+[lvim-pack](https://github.com/lvim-tech/lvim-pack) installs and loads the required plugins by itself (from
+`pack.lua`); other plugin managers do not, so list them as below.
+
 ```lua
 vim.pack.add({
     { src = "https://github.com/lvim-tech/lvim-utils" },
     { src = "https://github.com/lvim-tech/lvim-ui" },
+    { src = "https://github.com/lvim-tech/lvim-pkg" },
+    { src = "https://github.com/lvim-tech/lvim-ts" },
     { src = "https://github.com/lvim-tech/lvim-context" },
 })
 require("lvim-context").setup({})

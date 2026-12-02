@@ -44,10 +44,7 @@ local function check_engine(health, buf)
     end
     local ft = vim.bo[buf].filetype
     local ok_parser, parser = pcall(vim.treesitter.get_parser, buf, nil, { error = false })
-    local ok_ts, lts = pcall(require, "lvim-ts")
-    if not ok_ts then
-        health.warn("lvim-ts not found — the treesitter engine relies on Neovim's own parser lookup")
-    end
+    local lts = require("lvim-ts")
     if ok_parser and parser then
         local lang = parser:lang()
         health.ok(("engine here: treesitter (language %q for filetype %q)"):format(lang, ft))
@@ -57,7 +54,7 @@ local function check_engine(health, buf)
     else
         local hint = ft ~= "" and ("no parser for filetype %q"):format(ft) or "the buffer has no filetype"
         health.info(("engine here: indent fallback — %s"):format(hint))
-        if ok_ts and ft ~= "" then
+        if ft ~= "" then
             local ok_missing, missing = pcall(lts.missing_for_ft, ft)
             if ok_missing and type(missing) == "table" and #missing > 0 then
                 health.info(("lvim-ts reports missing parsers for %q: %s"):format(ft, table.concat(missing, ", ")))
@@ -107,10 +104,17 @@ function M.check()
     else
         health.error("lvim-utils is required (highlight.bind, colors, utils.merge)")
     end
-    if pcall(require, "lvim-ui") then
+    local ok_ui = pcall(require, "lvim-ui")
+    if ok_ui then
         health.ok("lvim-ui found (the scope picker of `:LvimContext jump`)")
     else
-        health.warn("lvim-ui not found — `:LvimContext jump` without an index cannot open its picker")
+        health.error("lvim-ui is required (the scope picker of `:LvimContext jump`)")
+    end
+    local ok_ts = pcall(require, "lvim-ts")
+    if ok_ts then
+        health.ok("lvim-ts found (the treesitter engine's parser registry)")
+    else
+        health.error("lvim-ts is required (it needs lvim-pkg too)")
     end
 
     health.info(
@@ -140,6 +144,11 @@ function M.check()
         health.ok(("buffer %s gets a context header"):format(name))
     else
         health.warn(("buffer %s gets NO context header: %s"):format(name, reason))
+    end
+
+    -- The engine and the resolution below run on the dependencies.
+    if not (ok_utils and ok_hl and ok_ui and ok_ts) then
+        return
     end
 
     check_engine(health, buf)
