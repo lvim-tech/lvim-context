@@ -205,7 +205,7 @@ The config lists carry only the exceptions among REAL files:
 
                                                               *:LvimContext*
 :LvimContext                    Toggle the global switch.
-:LvimContext enable|disable|toggle
+:LvimContext `enable|disable|toggle`
                                 Flip the global switch.
 :LvimContext enable buffer      …only for the current buffer (same for
                                 disable / toggle).
