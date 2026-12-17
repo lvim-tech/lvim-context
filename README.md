@@ -22,7 +22,7 @@ The sticky context header — while you scroll deep inside a function nested in 
 
 ## Installation
 
-Requires Neovim >= 0.12 and [lvim-utils](https://github.com/lvim-tech/lvim-utils) (palette-bound highlights, the shared config merge, the mouse layer). [lvim-ui](https://github.com/lvim-tech/lvim-ui) (the scope picker of `:LvimContext jump`) and [lvim-ts](https://github.com/lvim-tech/lvim-ts) (the parser registry the treesitter engine resolves through) are required too; lvim-ts itself needs [lvim-pkg](https://github.com/lvim-tech/lvim-pkg). In a buffer without a parser the context is derived from indentation.
+Requires Neovim >= 0.13 and [lvim-utils](https://github.com/lvim-tech/lvim-utils) (palette-bound highlights, the shared config merge, the mouse layer). [lvim-ui](https://github.com/lvim-tech/lvim-ui) (the scope picker of `:LvimContext jump`) and [lvim-ts](https://github.com/lvim-tech/lvim-ts) (the parser registry the treesitter engine resolves through) are required too; lvim-ts itself needs [lvim-pkg](https://github.com/lvim-tech/lvim-pkg). In a buffer without a parser the context is derived from indentation.
 
 ### lvim-installer (recommended)
 
